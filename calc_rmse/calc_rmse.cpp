@@ -28,7 +28,7 @@ int main(int argc, char* argv[]){
 		std::cerr << "Usage ./calc_rmse TEMP.dat MSIS.dat AURA.dat TOPaltitude BOTTOMaltitude" << std::endl;
 		return 1;
 	}
-	int heightrange = bottomheight - topheight + 1;
+	int heightrange = topheight - bottomheight + 1;
 	if(heightrange <= 0){
 		std::cerr << "altitude values invalid!" << std::endl;
 		return 1;
@@ -100,7 +100,7 @@ int main(int argc, char* argv[]){
 
 	/* 保存 */
 	readwrite::save_data(tempfile+"_gathered_temp.dat", "# altitude retrieved msis aura\n", heightrange, 4, gathered_temperature);
-	readwrite::save_data(tempfile+"_RMSE.dat", "# altitude"+std::to_string(topheight)+" to "+std::to_string(bottomheight)+"\n# temp_aura temp_msis aura_msis\n", 1, 3, rmse_result);
+	readwrite::save_data(tempfile+"_RMSE.dat", "# altitude "+std::to_string(topheight)+" to "+std::to_string(bottomheight)+"\n# temp_aura temp_msis aura_msis\n", 1, 3, rmse_result);
 
 	
 	delete[] auradata_temp;
