@@ -1,7 +1,11 @@
 #include <iostream>
 #include <cfloat>  // DBL_MAX
 
-double linear_interpolation(double** data, int N, double x) {
+double linear_interpolation(
+	const double* const* data,
+	const int N,
+	const double x
+){
 	int x_minus_i = -1;
 	int x_plus_i = -1;
 	
@@ -42,7 +46,7 @@ double linear_interpolation(double** data, int N, double x) {
 	if(x_plus_i == -1) { return data[1][x_minus_i]; }
 
 	// デバッグ出力（必要に応じて）
-	 std::cout << "L: " << data[0][x_minus_i] << ", R: " << data[0][x_plus_i] << std::endl;
+	// std::cout << "L: " << data[0][x_minus_i] << ", R: " << data[0][x_plus_i] << std::endl;
 
 	double x_minus = data[0][x_minus_i];
 	double x_plus  = data[0][x_plus_i];
